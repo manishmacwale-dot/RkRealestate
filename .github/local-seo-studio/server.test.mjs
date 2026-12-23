@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findOverlaps, auditSite } from './server.mjs';
+import { findOverlaps, auditSite, canPublish } from './server.mjs';
+
+test('one-click publishing requires a clean main branch tracking origin/main', () => {
+  const ready = { connected: true, rootMatches: true, branch: 'main', upstream: 'origin/main', behind: 0, clean: true };
+  assert.equal(canPublish(ready), true);
+  assert.equal(canPublish({ ...ready, upstream: null }), false);
+  assert.equal(canPublish({ ...ready, behind: 1 }), false);
+  assert.equal(canPublish({ ...ready, clean: false }), false);
+});
 
 test('findOverlaps ranks relevant existing topics above unrelated guides', () => {
   const articles = [

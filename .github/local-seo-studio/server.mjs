@@ -180,15 +180,31 @@ async function getGitStatus(root) {
       execFileAsync('git', ['-C', root, 'status', '--porcelain', '--untracked-files=normal']),
     ]);
     await execFileAsync('git', ['-C', root, 'remote', 'get-url', 'origin']);
+    let upstream = null;
+    let behind = null;
+    try {
+      upstream = (await execFileAsync('git', ['-C', root, 'rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{u}'])).stdout.trim();
+      const counts = (await execFileAsync('git', ['-C', root, 'rev-list', '--left-right', '--count', `HEAD...${upstream}`])).stdout.trim().split(/\s+/);
+      behind = Number(counts[1] || 0);
+    } catch {
+      upstream = null;
+    }
     return {
       connected: true,
       rootMatches: path.resolve(topLevel.trim()).toLowerCase() === path.resolve(root).toLowerCase(),
       branch: branch.trim(),
+      upstream,
+      behind,
       clean: dirty.trim().length === 0,
     };
   } catch {
-    return { connected: false, rootMatches: false, branch: null, clean: false };
+    return { connected: false, rootMatches: false, branch: null, upstream: null, behind: null, clean: false };
   }
+}
+
+export function canPublish(git) {
+  return git.connected && git.rootMatches && git.branch === 'main' &&
+    git.upstream === 'origin/main' && git.behind === 0 && git.clean;
 }
 
 async function runGit(args) {
@@ -212,6 +228,8 @@ async function publishArticle(article) {
   const git = await getGitStatus(SITE_ROOT);
   if (!git.connected || !git.rootMatches) throw new HttpError(409, 'Connect this site folder to its GitHub repository before publishing.');
   if (git.branch !== 'main') throw new HttpError(409, 'Publishing is enabled only from the main branch.');
+  if (git.upstream !== 'origin/main') throw new HttpError(409, 'Push the initial main branch to GitHub before publishing articles.');
+  if (git.behind > 0) throw new HttpError(409, 'This branch is behind GitHub main. Sync it before publishing.');
   if (!git.clean) throw new HttpError(409, 'Commit or save your other Git changes first; publishing requires a clean working tree.');
   if (article.commitSha) {
     await runGit(['push', 'origin', 'main']);
@@ -471,14 +489,18 @@ async function handleApi(request, response, pathname) {
       locations: LOCATIONS,
       categories: CATEGORIES,
       gitConnected: git.connected,
-      publishEnabled: git.connected && git.rootMatches && git.branch === 'main' && git.clean,
+      publishEnabled: canPublish(git),
       publishMessage: !git.connected
         ? 'Connect this site folder to GitHub.'
         : !git.rootMatches
           ? 'Open the SEO Studio from the GitHub checkout.'
           : git.branch !== 'main'
             ? 'Switch to the main branch to publish.'
-            : !git.clean
+            : git.upstream !== 'origin/main'
+              ? 'Push the initial main branch to GitHub first.'
+              : git.behind > 0
+                ? 'Sync with GitHub main before publishing.'
+                : !git.clean
               ? 'Commit other changes before publishing.'
               : 'Ready to push approved articles to main.',
     });

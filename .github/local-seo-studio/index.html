@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO Studio | RK Real Estate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#1a3a28;--forest:#254f38;--forest2:#2e6044;--ivory:#faf8f2;--ivory2:#f5f0e0;--gold:#b8860e;--gold2:#d4a830;--text:#1a2820;--text2:#3d5545;--muted:#75877a;--line:#e6dfc9;--white:#fff;--red:#a7382d;--green:#286344;--radius:16px}
+    *{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:var(--text);font:15px/1.55 Outfit,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .top{background:var(--forest);color:#fff;padding:22px max(calc((100vw - 1200px)/2),24px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:14px}.logo{width:44px;height:44px;border-radius:12px;background:var(--gold2);color:var(--ink);display:grid;place-items:center;font:600 24px Fraunces,serif}.top h1{font:500 27px Fraunces,serif;margin:0}.top p{margin:2px 0 0;color:#d1dfd5;font-size:13px}
+    .status{font-size:12px;background:#ffffff1a;border:1px solid #ffffff3a;padding:8px 12px;border-radius:99px;color:#f8f2df}
+    main{max-width:1200px;margin:26px auto;padding:0 20px 60px}.notice{border:1px solid #e8d59c;background:#fff9e7;border-radius:14px;padding:14px 18px;margin-bottom:20px;color:#55451d}.notice strong{color:var(--ink)}
+    .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}.side{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;height:max-content;position:sticky;top:18px}.side button{width:100%;border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:10px;color:var(--text2);font-weight:600}.side button.active,.side button:hover{background:var(--ivory2);color:var(--ink)}.side .small{font-size:11px;color:var(--muted);padding:14px 12px 3px;text-transform:uppercase;letter-spacing:1.2px}
+    .panel{display:none}.panel.active{display:block}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:0 4px 18px #122b1c08}.card h2{font:500 25px Fraunces,serif;margin:0 0 5px;color:var(--ink)}.sub{color:var(--muted);margin:0 0 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:600;color:var(--text2);font-size:13px}.field input,.field select,.field textarea{width:100%;border:1px solid #dcd7c8;border-radius:10px;background:#fff;padding:11px 12px;color:var(--text);outline:none}.field textarea{min-height:84px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest2);box-shadow:0 0 0 3px #2e60441a}.hint{font-size:12px;color:var(--muted);margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700;background:var(--forest);color:white}.btn:hover{background:var(--forest2)}.btn.secondary{background:var(--ivory2);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .result{display:none}.result.show{display:block}.result h3{font:500 25px Fraunces,serif;color:var(--ink);margin:5px 0}.meta-preview{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfaf6;margin:13px 0}.meta-preview b{display:block;color:#1a5b2b;font-size:18px;font-weight:500}.meta-preview .url{color:#5d7b60;font-size:12px}.meta-preview p{margin:3px 0 0;color:#4f5650;font-size:13px}.article-preview{border-top:1px solid var(--line);padding-top:16px;margin-top:15px}.article-preview h4{font:500 20px Fraunces,serif;margin:22px 0 6px;color:var(--ink)}.article-preview p{margin:6px 0 12px}.faq{background:var(--ivory2);border-radius:12px;padding:13px 16px;margin:9px 0}.faq b{display:block;color:var(--ink)}
+    .matches{display:grid;gap:9px;margin-top:12px}.match{border:1px solid var(--line);border-radius:10px;padding:12px}.match strong{color:var(--ink)}.score{float:right;color:var(--muted);font-size:12px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 20px}.metric{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.metric b{font:500 28px Fraunces,serif;color:var(--forest);display:block}.metric span{font-size:12px;color:var(--muted)}
+    .findings{display:grid;gap:8px}.finding{padding:10px 12px;border-radius:9px;font-size:13px}.finding.error{background:#fff0ee;color:#8e2c23}.finding.warning{background:#fff9e7;color:#66531e}.finding.pass{background:#edf6ef;color:#285d39}.loading{color:var(--muted);font-style:italic}.connection{font-size:13px;color:var(--muted);margin-top:13px}.toast{position:fixed;right:22px;bottom:22px;background:#203d2a;color:#fff;padding:13px 17px;border-radius:12px;box-shadow:0 8px 24px #0002;display:none;max-width:360px}.toast.show{display:block}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;gap:5px;overflow:auto}.side .small{display:none}.side button{white-space:nowrap;width:auto}.top{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.metrics{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">RK</div><div><h1>Local SEO Studio</h1><p>Real estate · Samastipur, Bihar</p></div></div>
+    <div id="systemStatus" class="status">Connecting to local tools…</div>
+  </header>
+  <main>
+    <div class="notice"><strong>Drafts are generated on this computer.</strong> After this folder is connected to the site's GitHub repository, review the article and use Publish once. The Studio builds the blog index and sitemap, commits to <code>main</code>, and pushes; Netlify deploys only if this repository is linked to its production branch. Google rankings and indexing are not guaranteed.</div>
+    <div class="layout">
+      <nav class="side" aria-label="Studio sections">
+        <div class="small">Workspace</div>
+        <button class="active" data-panel="create">✦ Create article</button>
+        <button data-panel="audit">⌕ SEO audit</button>
+        <button data-panel="strategy">◎ Local strategy</button>
+      </nav>
+      <div>
+        <section id="create" class="panel active">
+          <div class="card">
+            <h2>Build a useful local guide</h2>
+            <p class="sub">Choose a search intent and location. The studio checks your existing content before generating a reviewable draft with your local model.</p>
+            <form id="articleForm">
+              <div class="form-grid">
+                <div class="field"><label for="intent">Reader intent</label><select id="intent"><option>Buying</option><option>Selling</option><option>Local information</option></select></div>
+                <div class="field"><label for="category">Article category</label><select id="category"></select></div>
+                <div class="field"><label for="location">Samastipur location</label><select id="location"></select></div>
+                <div class="field"><label for="model">Local AI model</label><select id="model"></select></div>
+                <div class="field full"><label for="idea">Topic or search phrase</label><input id="idea" required minlength="4" placeholder="e.g. documents to check before buying a plot in Kashipur"><p class="hint">Use one specific question or search intent. The tool compares it with your existing content to reduce overlap.</p></div>
+                <div class="field"><label for="targetWords">Approximate article length</label><input id="targetWords" type="number" min="400" max="2500" step="100" value="1000"><p class="hint">Set a target between 400 and 2,500 words.</p></div>
+                <div class="field"><label>Existing-content check</label><button class="btn secondary" id="checkOverlap" type="button">Check topic overlap</button></div>
+              </div>
+              <div id="overlapResults" class="matches"></div>
+              <div class="actions"><button id="generate" class="btn" type="submit">Generate local draft</button></div>
+              <p id="generationStatus" class="connection"></p>
+            </form>
+          </div>
+          <div id="draftCard" class="card result">
+            <span class="status" style="background:var(--ivory2);color:var(--forest)">Review before using</span>
+            <h3 id="draftH1"></h3>
+            <div class="meta-preview"><b id="draftTitle"></b><span class="url">rkrealestatespj.com/blog/<span id="draftSlug"></span>/</span><p id="draftDescription"></p></div>
+            <p id="draftCount" class="hint"></p>
+            <div id="draftBody" class="article-preview"></div>
+            <div class="actions"><button id="publishDraft" class="btn" type="button" disabled>Publish to live website</button><button id="saveDraft" class="btn secondary" type="button">Save reviewable draft locally</button><button id="downloadDraft" class="btn secondary" type="button">Download .md</button></div>
+            <p id="publishReadiness" class="connection">Connect a clean GitHub checkout on main to enable one-click publishing.</p>
+            <p id="publishStatus" class="connection"></p>
+          </div>
+        </section>
+        <section id="audit" class="panel">
+          <div class="card">
+            <h2>Technical SEO snapshot</h2>
+            <p class="sub">Checks the local site files for titles, descriptions, canonical URLs, H1s, sitemap targets and duplicate metadata. This is a technical check, not a Google ranking report.</p>
+            <div class="actions"><button id="runAudit" class="btn">Run site audit</button></div>
+            <div id="auditResults"></div>
+          </div>
+        </section>
+        <section id="strategy" class="panel">
+          <div class="card">
+            <h2>Samastipur search plan</h2>
+            <p class="sub">Keep each important page focused on a distinct search job. Don't publish thin pages for every place just to repeat a keyword.</p>
+            <div class="metrics">
+              <div class="metric"><b>Buy</b><span>Buy plots and land in Samastipur</span></div>
+              <div class="metric"><b>Sell</b><span>Sell land or list a plot in Samastipur</span></div>
+              <div class="metric"><b>Local</b><span>Location-specific availability and guidance</span></div>
+            </div>
+            <div class="findings">
+              <div class="finding pass"><strong>1 · Keep one site.</strong> Strengthen the existing domain and its Buy Land, Sell Land, plots, and genuine locality pages.</div>
+              <div class="finding pass"><strong>2 · Make listing facts real.</strong> Use original plot photos and accurate area, size, price guidance, availability, and contact details.</div>
+              <div class="finding warning"><strong>3 · Review before publishing.</strong> Check legal and market claims with a local professional. Never promise title status or rankings without evidence.</div>
+              <div class="finding warning"><strong>4 · Measure actual queries.</strong> Add Search Console data later to prioritize real impressions and enquiries; this tool does not invent search-volume or rank data.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let statusData = null;
+    let currentDraft = null;
+    const esc = (text) => String(text).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    async function api(url, options = {}) {
+      const response = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Request failed.');
+      return data;
+    }
+    function toast(message) {
+      $('toast').textContent = message;
+      $('toast').classList.add('show');
+      setTimeout(() => $('toast').classList.remove('show'), 4500);
+    }
+    document.querySelectorAll('.side button[data-panel]').forEach((button) => button.addEventListener('click', () => {
+      document.querySelectorAll('.side button').forEach((item) => item.classList.toggle('active', item === button));
+      document.querySelectorAll('.panel').forEach((panel) => panel.classList.toggle('active', panel.id === button.dataset.panel));
+    }));
+    async function initialize() {
+      try {
+        statusData = await api('/api/status');
+        $('systemStatus').textContent = statusData.publishEnabled
+          ? `${statusData.models.length} local model(s) · GitHub main ready`
+          : statusData.models.length
+            ? `${statusData.models.length} local model(s) · GitHub setup needed`
+            : 'Ollama not running';
+        $('publishReadiness').textContent = statusData.publishMessage;
+        $('publishDraft').disabled = !statusData.publishEnabled;
+        $('category').innerHTML = statusData.categories.map((value) => `<option>${esc(value)}</option>`).join('');
+        $('location').innerHTML = statusData.locations.map((value) => `<option>${esc(value)}</option>`).join('');
+        $('model').innerHTML = statusData.models.length
+          ? statusData.models.map((value) => `<option>${esc(value)}</option>`).join('')
+          : '<option value="">No installed local model</option>';
+        $('generate').disabled = !statusData.models.length;
+        $('systemStatus').title = statusData.publishMessage;
+      } catch (error) {
+        $('systemStatus').textContent = 'Local Studio setup needs attention';
+        $('generationStatus').textContent = error.message;
+      }
+    }
+    async function checkOverlap() {
+      const idea = $('idea').value.trim();
+      if (idea.length < 4) { toast('Enter a topic before checking overlap.'); return; }
+      $('overlapResults').innerHTML = '<p class="loading">Comparing with your published guides…</p>';
+      try {
+        const { matches } = await api('/api/overlap', { method: 'POST', body: JSON.stringify({ idea }) });
+        $('overlapResults').innerHTML = matches.map((item) => `<div class="match"><strong>${esc(item.title)}</strong><span class="score">${Math.round(item.score * 100)}% term overlap</span><div class="hint">${esc(item.category)} · /blog/${esc(item.slug)}/ · shared: ${esc(item.sharedTerms.join(', ') || 'none')}</div></div>`).join('') || '<p class="hint">No published articles found for comparison.</p>';
+      } catch (error) {
+        $('overlapResults').innerHTML = `<p class="finding error">${esc(error.message)}</p>`;
+      }
+    }
+    $('checkOverlap').addEventListener('click', checkOverlap);
+    $('articleForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      $('generationStatus').textContent = 'Generating on this computer. The first request may take a little while as the model loads.';
+      $('generate').disabled = true;
+      $('draftCard').classList.remove('show');
+      try {
+        currentDraft = await api('/api/generate', { method: 'POST', body: JSON.stringify({
+          intent: $('intent').value, category: $('category').value, location: $('location').value,
+          model: $('model').value, idea: $('idea').value.trim(), targetWords: Number($('targetWords').value),
+        }) });
+        $('draftH1').textContent = currentDraft.h1;
+        $('draftTitle').textContent = currentDraft.title;
+        $('draftDescription').textContent = currentDraft.description;
+        $('draftSlug').textContent = currentDraft.slug;
+        $('draftCount').textContent = `About ${currentDraft.wordCount} words for a ${currentDraft.targetWords}-word target · ${currentDraft.sections.length} sections · ${currentDraft.faqs.length} FAQs · Samastipur`;
+        $('draftBody').innerHTML = `<p>${esc(currentDraft.intro)}</p>${currentDraft.sections.map((section) => `<h4>${esc(section.heading)}</h4>${section.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}`).join('')}<h4>Frequently asked questions</h4>${currentDraft.faqs.map((faq) => `<div class="faq"><b>${esc(faq.question)}</b>${esc(faq.answer)}</div>`).join('')}`;
+        $('draftCard').classList.add('show');
+        $('generationStatus').textContent = currentDraft.isShort
+          ? `This model returned about ${currentDraft.wordCount} words after an expansion attempt, below the requested ${currentDraft.targetWords}. Regenerate with a different model or lower target, and review all facts.`
+          : 'Draft generated locally. Review every claim, internal link, and legal detail before using it.';
+        $('draftCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        $('generationStatus').textContent = error.message;
+      } finally {
+        $('generate').disabled = false;
+      }
+    });
+    $('saveDraft').addEventListener('click', async () => {
+      if (!currentDraft) return;
+      try {
+        const result = await api('/api/save-draft', { method: 'POST', body: JSON.stringify({ slug: currentDraft.slug, markdown: currentDraft.markdown }) });
+        toast(`Saved ${result.filename} in the local drafts folder. It is not published.`);
+      } catch (error) { toast(error.message); }
+    });
+    $('publishDraft').addEventListener('click', async () => {
+      if (!currentDraft || !statusData?.publishEnabled || currentDraft.published) return;
+      const button = $('publishDraft');
+      button.disabled = true;
+      button.textContent = 'Building and pushing…';
+      $('publishStatus').textContent = 'Creating the blog page, updating the sitemap, committing, and pushing to GitHub main.';
+      try {
+        const result = await api('/api/publish', { method: 'POST', body: JSON.stringify({ draftId: currentDraft.draftId, approved: true }) });
+        currentDraft.published = true;
+        button.textContent = `Published · ${result.commitSha}`;
+        $('publishStatus').textContent = `${result.message} Commit ${result.commitSha}.`;
+        toast('Article pushed to GitHub.');
+      } catch (error) {
+        button.textContent = 'Retry publish';
+        $('publishStatus').textContent = error.message;
+        button.disabled = false;
+        if (error.message.includes('clean working tree') || error.message.includes('Connect this site folder')) {
+          statusData.publishEnabled = false;
+          button.disabled = true;
+        }
+      }
+    });
+    $('downloadDraft').addEventListener('click', () => {
+      if (!currentDraft) return;
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([currentDraft.markdown], { type: 'text/markdown;charset=utf-8' }));
+      link.download = `${currentDraft.slug}.md`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    $('runAudit').addEventListener('click', async () => {
+      $('auditResults').innerHTML = '<p class="loading">Checking site files…</p>';
+      try {
+        const report = await api('/api/audit');
+        $('auditResults').innerHTML = `<div class="metrics"><div class="metric"><b>${report.checkedPages}</b><span>HTML pages checked</span></div><div class="metric"><b>${report.errors}</b><span>Errors</span></div><div class="metric"><b>${report.warnings}</b><span>Warnings</span></div></div><div class="findings">${report.findings.length ? report.findings.map((item) => `<div class="finding ${item.level}"><strong>${esc(item.level.toUpperCase())} · ${esc(item.file)}</strong><br>${esc(item.message)}</div>`).join('') : '<div class="finding pass">No issues found in these checks.</div>'}</div>`;
+      } catch (error) { $('auditResults').innerHTML = `<p class="finding error">${esc(error.message)}</p>`; }
+    });
+    initialize();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# 1) Old netlify.app address -> new domain (permanent, path preserved)
+#    Specific pages first so they move in ONE hop (rules are read top to bottom, first match wins)
+https://rkrealestate.netlify.app/about.html           https://www.rkrealestatespj.com/about/           301!
+https://rkrealestate.netlify.app/contact.html         https://www.rkrealestatespj.com/contact/         301!
+https://rkrealestate.netlify.app/faq.html             https://www.rkrealestatespj.com/faq/             301!
+https://rkrealestate.netlify.app/privacy-policy.html  https://www.rkrealestatespj.com/privacy-policy/  301!
+https://rkrealestate.netlify.app/terms.html           https://www.rkrealestatespj.com/terms/           301!
+https://rkrealestate.netlify.app/disclaimer.html      https://www.rkrealestatespj.com/disclaimer/      301!
+
+#    Everything else on the old address (home, locations, blog, guides, sitemap, robots...)
+https://rkrealestate.netlify.app/*                    https://www.rkrealestatespj.com/:splat           301!
+http://rkrealestate.netlify.app/*                     https://www.rkrealestatespj.com/:splat           301!
+
+# 2) Old .html page URLs on the new domain -> clean folder URLs
+/about.html           /about/           301
+/contact.html         /contact/         301
+/faq.html             /faq/             301
+/privacy-policy.html  /privacy-policy/  301
+/terms.html           /terms/           301
+/disclaimer.html      /disclaimer/      301

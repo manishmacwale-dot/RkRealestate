@@ -1,0 +1,5 @@
+/public/
+/site/
+/__pycache__/
+*.py[cod]
+/.github/local-seo-studio/drafts/*.md
